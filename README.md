@@ -119,7 +119,7 @@ The code is split into three parts:
 
 ## Publishing to the Raycast Store
 
-1. Change `author` in `package.json` to your Raycast username (the one from raycast.com). The Store rejects a mismatch.
+1. Check `author` in `package.json`. It must be the username on your [Raycast account](https://www.raycast.com/account) — the Store rejects a mismatch, and `ray lint` verifies that the username exists.
 2. Add three or more 2000×1250 screenshots to `metadata/` (for example `search-browser-profiles-1.png`).
 3. Run `npm run lint` and `npm run build`.
 4. Fork [raycast/extensions](https://github.com/raycast/extensions), copy this folder to `extensions/search-browser-profiles`, commit, and open a pull request.
