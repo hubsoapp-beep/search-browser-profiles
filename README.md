@@ -1,5 +1,7 @@
 # Search Browser Profiles
 
+[![CI](https://github.com/hubsoapp-beep/search-browser-profiles/actions/workflows/ci.yml/badge.svg)](https://github.com/hubsoapp-beep/search-browser-profiles/actions/workflows/ci.yml)
+
 A [Raycast](https://raycast.com) extension for [Search](https://searchbrowser.app), the Arc-style browser for macOS. It puts every Search profile one keystroke away — switch profiles like you switch Arc spaces, without touching the mouse.
 
 <!-- Screenshots are added in metadata/ once the extension is published. -->
