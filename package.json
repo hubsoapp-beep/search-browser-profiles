@@ -4,7 +4,7 @@
   "title": "Search Browser Profiles",
   "description": "Switch between Search browser profiles from Raycast — one shortcut per profile, or cycle through them with next/previous.",
   "icon": "icon.png",
-  "author": "milosz",
+  "author": "miloszzajac",
   "license": "MIT",
   "platforms": [
     "macOS"

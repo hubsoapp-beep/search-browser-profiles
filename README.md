@@ -45,7 +45,7 @@ Once the extension is accepted: search for **Search Browser Profiles** in the Ra
 ### From source
 
 ```bash
-git clone https://github.com/<your-handle>/search-browser-profiles.git
+git clone https://github.com/hubsoapp-beep/search-browser-profiles.git
 cd search-browser-profiles
 npm install
 npm run dev
