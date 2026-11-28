@@ -19,7 +19,9 @@
     "profiles",
     "spaces",
     "arc",
-    "switch"
+    "switch",
+    "search browser",
+    "profile switcher"
   ],
   "commands": [
     {
@@ -30,9 +32,13 @@
       "mode": "view",
       "keywords": [
         "profile",
+        "profiles",
         "space",
         "switch",
         "browser",
+        "search",
+        "search profile",
+        "search browser",
         "arc"
       ]
     },
