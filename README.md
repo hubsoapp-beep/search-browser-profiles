@@ -53,7 +53,9 @@ npm install
 npm run dev
 ```
 
-`npm run dev` builds the extension and installs it into Raycast in development mode. Press `⌥ Space` and search for **Switch Profile**.
+`npm run dev` builds the extension and installs it into Raycast in development mode. Search for **Switch Profile** in Raycast.
+
+> **Keep the checkout in a path without spaces.** Raycast's development session does not register extensions whose project path contains a space, so `~/Documents/My Projects/...` will not show up. Use something like `~/Developer/search-browser-profiles`.
 
 ## Recommended hotkeys
 
