@@ -4,6 +4,8 @@ A [Raycast](https://raycast.com) extension for [Search](https://searchbrowser.ap
 
 <!-- Screenshots are added in metadata/ once the extension is published. -->
 
+![Switch Profile](metadata/search-browser-profiles-1.png)
+
 ## Why
 
 Search keeps each brand, client or project in its own profile, because each one signs in with a different Google account. Switching profiles from the browser means opening `File → Profile` and picking a name.

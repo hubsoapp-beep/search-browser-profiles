@@ -176,13 +176,20 @@ export function stripNumberPrefix(name: string): string {
   return name.replace(/^\d+[\s._-]+/, "").trim() || name;
 }
 
-export async function loadProfileSnapshot(): Promise<ProfileSnapshot> {
+export type ProfileList = {
+  profiles: Profile[];
+  directory: string;
+};
+
+/**
+ * Reads the profile list from disk. This is fast and deliberately does not
+ * touch AppleScript, so the list can render before the active profile is known.
+ */
+export async function loadProfileList(): Promise<ProfileList> {
   const directory = currentProfilesDirectory();
   const [records, spaces] = await Promise.all([readProfilesFile(directory), readSpacesFile(directory)]);
 
   const spaceById = new Map(spaces.filter((space) => space.id).map((space) => [space.id as string, space]));
-  const activeProfile = await readActiveProfileSafely();
-
   const profiles = records
     .filter((record): record is Required<Pick<ProfileRecord, "name">> & ProfileRecord => Boolean(record?.name))
     .map((record, index) => {
@@ -196,7 +203,7 @@ export async function loadProfileSnapshot(): Promise<ProfileSnapshot> {
         spaceName: space?.name,
         spaceIcon: space?.icon,
         colour: spaceColour(space?.colour, index),
-        isActive: activeProfile === record.name,
+        isActive: false,
         keywords: [record.name, displayName, space?.name ?? "", `${index + 1}`].filter(Boolean),
       } satisfies Profile;
     });
@@ -205,7 +212,21 @@ export async function loadProfileSnapshot(): Promise<ProfileSnapshot> {
     throw new SearchError("no-profiles", "profiles.json does not contain any profiles.");
   }
 
-  return { profiles, activeProfile, directory };
+  return { profiles, directory };
+}
+
+export function applyActiveProfile(snapshot: ProfileSnapshot, activeProfile: string | null): ProfileSnapshot {
+  return {
+    ...snapshot,
+    activeProfile,
+    profiles: snapshot.profiles.map((profile) => ({ ...profile, isActive: profile.name === activeProfile })),
+  };
+}
+
+export async function loadProfileSnapshot(): Promise<ProfileSnapshot> {
+  const list = await loadProfileList();
+  const activeProfile = await readActiveProfileSafely();
+  return applyActiveProfile({ ...list, activeProfile: null }, activeProfile);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -231,8 +252,8 @@ export async function openSearch(): Promise<void> {
   }
 }
 
-export async function readMenuState(): Promise<{ names: string[]; active: string | null }> {
-  const output = await runAppleScript(MENU_STATE_SCRIPT, [], { timeout: 10000 });
+export async function readMenuState(timeout = 10000): Promise<{ names: string[]; active: string | null }> {
+  const output = await runAppleScript(MENU_STATE_SCRIPT, [], { timeout });
   const lines = output.replace(/\r/g, "").split("\n");
   const active = (lines.pop() ?? "").trim();
   const names = lines.map((line) => line.trim()).filter(Boolean);
@@ -240,12 +261,12 @@ export async function readMenuState(): Promise<{ names: string[]; active: string
   return { names, active: active || null };
 }
 
-async function readActiveProfileSafely(): Promise<string | null> {
+export async function readActiveProfileSafely(): Promise<string | null> {
   try {
     if (!(await isSearchRunning())) {
       return null;
     }
-    const { active } = await readMenuState();
+    const { active } = await readMenuState(3000);
     return active;
   } catch {
     // The active mark is a nice-to-have. Switching reports permission
